@@ -3,7 +3,7 @@
    Nothing loads and nothing is sent until the visitor accepts the banner.
    The choice is remembered in localStorage ("rt-ads-consent": "yes" | "no"). */
 (function () {
-  var PIXEL_ID = "639996944888881";
+  var PIXEL_ID = "1174967838838571";
   var KEY = "rt-ads-consent";
   var queue = [];
   var loaded = false;
