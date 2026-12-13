@@ -103,6 +103,7 @@ eleventyExcludeFromCollections: true
   </div>
 </section>
 
+<script src="/assets/js/meta-pixel.js?v={{ build.v }}" defer></script>
 <script>
 (function () {
   if (!window.fetch) return;
@@ -145,6 +146,7 @@ eleventyExcludeFromCollections: true
         return;
       }
       head('Gift booked', 'Your gift is booked.', g.productName + ' for ' + g.to + '.');
+      if (g.product === 'reset' && window.rtTrack) { try { if (!sessionStorage.getItem('rt-p-' + sid)) { sessionStorage.setItem('rt-p-' + sid, '1'); rtTrack('Purchase', { value: 45, currency: 'GBP', content_name: 'Reset gift' }); } } catch (e) { rtTrack('Purchase', { value: 45, currency: 'GBP', content_name: 'Reset gift' }); } }
       card(g);
       $('giftBuyerStatus').textContent = g.send === 'email' && g.toEmail
         ? "We've emailed " + g.to + ' at ' + g.toEmail + ' with their gift and everything they need. You can still print the card or send the link yourself.'

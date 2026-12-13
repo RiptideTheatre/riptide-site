@@ -187,6 +187,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betw
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
+<script src="/assets/js/meta-pixel.js?v={{ build.v }}" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -426,6 +427,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betw
       .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error||"checkout"); return j; }); })
       .then(function(j){
         if(j.preview){ box.innerHTML='<div class="pay__preview">Preview only: Stripe\'s secure payment form appears here on the live site.</div>'; return; }
+        if(window.rtTrack) rtTrack("InitiateCheckout",{value:45,currency:"GBP",content_name:g?"Reset gift":"Reset"});
         return loadStripe().then(function(S){
           return S(j.publishableKey).initEmbeddedCheckout({fetchClientSecret:function(){ return Promise.resolve(j.clientSecret); }});
         }).then(function(c){ checkout=c; box.innerHTML=""; c.mount(box); });

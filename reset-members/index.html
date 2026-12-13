@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<script src="/assets/js/meta-pixel.js" defer></script>
 </head>
 <body>
 <title>RESET Retreat</title>
@@ -754,6 +755,7 @@ function startPreview(){
   $("#accessEnds").textContent=new Date(me.expires).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
   if(new URLSearchParams(location.search).get("welcome")){
     const w=$("#welcome"); w.hidden=false;
+    if(window.rtTrack) rtTrack("Purchase",{value:45,currency:"GBP",content_name:"Reset"});
     $("#welcomeText").textContent = runDay<1 ? `Your 21 days begin on ${opensOn(1)}. We've emailed you the details.` : `You're on Day ${todayDay()}. We've emailed you the details.`;
     history.replaceState(null,"",location.pathname+location.hash);
   }
