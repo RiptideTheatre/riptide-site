@@ -452,6 +452,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betw
   if(q.get("sent")) say(s,"If that address has a booking, a sign-in link is on its way. It works once, for the next 30 minutes.");
   if(q.get("members")) say(s,"That part of Reset is for people on a run. Book your place above, or sign in with the email you paid with.");
   if(q.get("signedout")) say(s,"You're signed out.");
+  if(q.get("gift")==="1"){ var gb=document.querySelector("[data-gift-on]"); if(gb&&!gb.checked){ gb.checked=true; gb.dispatchEvent(new Event("change",{bubbles:true})); } }
 })();
 
 /* Still water with light drifting on it. */
