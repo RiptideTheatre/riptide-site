@@ -374,3 +374,6 @@ footer p a{text-underline-offset:4px}
 .tape-steps em{font-style:normal;font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:.74rem;letter-spacing:.1em;opacity:.8}
 #coaching .coach-head{grid-template-columns:1fr;gap:22px}
 #coaching .coach-head > p, #coaching .coach-head > div > p:not(.tape-hook){max-width:62ch}
+
+.online-line{margin:16px 0 0;max-width:36ch;font-size:1.05rem;line-height:1.5;color:var(--ink-2)}
+.online-badge{display:inline-block;vertical-align:middle;margin-left:10px;padding:4px 10px 3px;border:1.5px solid currentColor;border-radius:999px;font-family:var(--head);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;line-height:1;position:relative;top:-1px;white-space:nowrap}
